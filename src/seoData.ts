@@ -1,7 +1,6 @@
 export const CORE_PATHS = [
   '/',
   '/free-iptv-trial',
-  '/iptv-free-trial',
   '/iptv-72-hour-free-trial',
   '/happystreamz'
 ];

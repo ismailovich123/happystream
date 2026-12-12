@@ -20,12 +20,18 @@ export function getPageSeoData(requestPath: string): PageSeoData {
     cleanPath = cleanPath.slice(0, -1);
   }
 
-  const canonicalUrl = `${DOMAIN}${cleanPath === '/' ? '' : cleanPath}`;
+  // '/iptv-free-trial' is a 301 alias of '/free-iptv-trial' (server.ts). Canonicalise here too so a
+  // render that bypasses the redirect middleware still emits the primary URL and primary copy only.
+  if (cleanPath === '/iptv-free-trial') {
+    cleanPath = '/free-iptv-trial';
+  }
+
+  const canonicalUrl = `${DOMAIN}${cleanPath === '/' || cleanPath === '' ? '/' : cleanPath}`;
 
   // 1. Root / Home
   if (cleanPath === '' || cleanPath === '/' || cleanPath === '/happystreamz') {
-    const title = 'HappyStreamz™ - Best IPTV Service Provider 2026';
-    const description = 'Stream 30,000+ live TV channels & 150,000+ movies in crystal clear 4K UHD. Instant activation, anti-freeze tech, 24/7 support.';
+    const title = 'HappyStreamz IPTV - 4K Live TV, Movies and Sports 2026';
+    const description = 'HappyStreamz IPTV streams 30,000+ live channels and 150,000+ movies in 4K UHD, with a 24-hour live test for $2.99 and instant WhatsApp activation.';
     const h1 = 'HappyStreamz™ - Premium IPTV Service Provider 2026';
     const bodyHtml = `
       <header>
@@ -70,7 +76,7 @@ export function getPageSeoData(requestPath: string): PageSeoData {
   }
 
   // 2. Free Trial Portals
-  if (['/free-iptv-trial', '/iptv-free-trial', '/iptv-72-hour-free-trial'].includes(cleanPath)) {
+  if (['/free-iptv-trial', '/iptv-72-hour-free-trial'].includes(cleanPath)) {
     const is72h = cleanPath.includes('72-hour');
     const title = is72h 
       ? 'IPTV 72-Hour Free Trial - Extended Test | HappyStreamz™'
@@ -108,6 +114,7 @@ export function getPageSeoData(requestPath: string): PageSeoData {
             <li>Enter your Xtream Codes API server credentials provided in your test email.</li>
             <li>Enjoy seamless 4K streaming with zero freezing or buffering!</li>
           </ol>
+          <p><a href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20want%20to%20request%20the%20IPTV%20free%20trial%20account%20today">Request your HappyStreamz trial account on WhatsApp</a></p>
         </section>
       </main>
       <footer>
@@ -167,7 +174,7 @@ export function getPageSeoData(requestPath: string): PageSeoData {
           <ul>
             <li><a href="/">HappyStreamz Home & Main Portal</a></li>
             <li><a href="/free-iptv-trial">IPTV Free Trial (24H Instant Activation)</a></li>
-            <li><a href="/iptv-free-trial">IPTV Trial Test Account Portal</a></li>
+            <li><a href="/free-iptv-trial">IPTV Trial Test Account Portal</a></li>
             <li><a href="/iptv-72-hour-free-trial">IPTV 72-Hour Extended Trial</a></li>
             <li><a href="/happystreamz">HappyStreamz™ Official Brand Page</a></li>
             <li><a href="/reviews/vseebox-review">VSeeBox V6 Plus Review & Benchmark</a></li>
@@ -1384,6 +1391,13 @@ export function renderSeoHtml(rawIndexHtml: string, requestPath: string): string
 
   // 6. Generate Rich Schema.org JSON-LD Structured Data
   const cleanPath = requestPath.toLowerCase().split('?')[0];
+  const isHomeRequest = cleanPath === '' || cleanPath === '/';
+
+  // index.html ships hand-written static English copy plus homepage-only schema for crawlers that do
+  // not execute JavaScript. Those blocks are marked so other routes can swap them out cleanly.
+  const hasStaticFallback = rawIndexHtml.includes('<!--sm-static-end-->');
+  const hasStaticSchema = rawIndexHtml.includes('<!--sm-home-schema-start-->');
+
   const breadcrumbItems = [
     {
       "@type": "ListItem",
@@ -1896,13 +1910,28 @@ export function renderSeoHtml(rawIndexHtml: string, requestPath: string): string
     ${extraSchemas ? extraSchemas : `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`}
   `;
 
-  html = html.replace('</head>', `${jsonLdScripts}\n</head>`);
+  if (hasStaticSchema && !isHomeRequest) {
+    // Homepage-only entities (WebPage, Product, FAQPage, BreadcrumbList) must not leak into pSEO routes.
+    html = html.replace(/<!--sm-home-schema-start-->[\s\S]*?<!--sm-home-schema-end-->\s*/, '');
+  }
+
+  if (!(isHomeRequest && hasStaticSchema)) {
+    html = html.replace('</head>', `${jsonLdScripts}\n</head>`);
+  }
 
   // 7. Inject pre-rendered body HTML inside <div id="root"></div>
-  html = html.replace(
-    /<div\s+id="root">\s*<\/div>/s,
-    `<div id="root">${data.bodyHtml}</div>`
-  );
+  // The homepage template already carries a full static English landing page (>= 800 words) for
+  // crawlers and AI answer engines, so it is preserved. Every other route swaps it for its own body.
+  if (!(isHomeRequest && hasStaticFallback)) {
+    html = html.replace(
+      /<div\s+id="root">[\s\S]*?<!--sm-static-end-->\s*<\/div>/,
+      `<div id="root">${data.bodyHtml}</div>`
+    );
+    html = html.replace(
+      /<div\s+id="root">\s*<\/div>/s,
+      `<div id="root">${data.bodyHtml}</div>`
+    );
+  }
 
   return html;
 }

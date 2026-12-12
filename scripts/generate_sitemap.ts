@@ -13,7 +13,6 @@ function generate() {
   const corePaths = [
     { path: '/', priority: '1.00', changefreq: 'daily' },
     { path: '/free-iptv-trial', priority: '0.90', changefreq: 'daily' },
-    { path: '/iptv-free-trial', priority: '0.90', changefreq: 'daily' },
     { path: '/iptv-72-hour-free-trial', priority: '0.90', changefreq: 'daily' },
     { path: '/happystreamz', priority: '0.90', changefreq: 'daily' },
     { path: '/reviews/vseebox-review', priority: '0.95', changefreq: 'weekly' },

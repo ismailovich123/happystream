@@ -15,7 +15,6 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ navigateTo }) => {
   const corePages = useMemo(() => [
     { title: 'HappyStreamz™ Home & Main Portal', path: '/', badge: 'Core', desc: 'Main streaming portal with 30,000+ live TV channels & 150k movies' },
     { title: 'IPTV Instant Free Trial (24H)', path: '/free-iptv-trial', badge: 'High Priority', desc: 'Claim a 24-hour instant activation test account with 4K streams' },
-    { title: 'IPTV Free Trial Test Account', path: '/iptv-free-trial', badge: 'High Priority', desc: 'Free trial landing portal with full anti-freeze CDN access' },
     { title: 'IPTV 72-Hour Free Trial (Extended)', path: '/iptv-72-hour-free-trial', badge: 'High Priority', desc: 'Extended 3-day full access test account for sports & cinema' },
     { title: 'HappyStreamz™ Official Brand Page', path: '/happystreamz', badge: 'Official', desc: 'Official company details, service architecture, and specs' },
     { title: 'VSeeBox V6 Plus Review (2026)', path: '/reviews/vseebox-review', badge: 'Review', desc: 'In-depth benchmark analysis and IPTV box comparison' },

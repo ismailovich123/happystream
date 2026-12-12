@@ -170,8 +170,8 @@ export default function App() {
 
   // Dynamic Title & Meta Tags (Canonical, Open Graph, Twitter Cards) update for 100% SEO capability
   useEffect(() => {
-    let title = "HappyStreamz™ - Best IPTV Service Provider 2026 | Live TV, Movies & Sports";
-    let desc = "Experience premium entertainment with HappyStreamz, the #1 IPTV service worldwide. Enjoy 30,000+ live TV channels, 150,000+ movies & series in crystal clear 4K UHD. Instant activation, anti-freeze technology, 24/7 support.";
+    let title = "HappyStreamz IPTV - 4K Live TV, Movies and Sports 2026";
+    let desc = "HappyStreamz IPTV streams 30,000+ live channels and 150,000+ movies in 4K UHD, with a 24-hour live test for $2.99 and instant WhatsApp activation.";
     
     // Blog logic check
     if (currentPath === '/reviews/vseebox-review') {
@@ -193,7 +193,7 @@ export default function App() {
     } else if (currentPath === '/happystreamz') {
       title = "HappyStreamz™ Official - Premium IPTV Service Provider 2026";
       desc = "Get HappyStreamz IPTV premium service with over 30,000 live channels and 150,000 movie titles. Activate your subscription in 5 minutes with anti-freeze stream tech.";
-    } else if (currentPath === '/iptv-free-trial' || currentPath === '/free-iptv-trial') {
+    } else if (currentPath === '/free-iptv-trial') {
       title = "HappyStreamz™ IPTV Free Trial - 24H & 72H Test Accounts";
       desc = "Claim your HappyStreamz IPTV free trial today. Experience crystal-clear 4K channels and stable live streaming. Zero buffers, fast activation, 100% free test accounts.";
     } else if (currentPath === '/iptv-72-hour-free-trial' || currentPath === '/72-hour-trial') {
@@ -267,14 +267,6 @@ export default function App() {
   // Programmatic SEO content definitions
   const seoConfig = {
     '/free-iptv-trial': {
-      badge: '🎁 CLAIM YOUR FREE TEST ACCOUNT',
-      headline: 'HappyStreamz™ IPTV Free Trial',
-      subhead: 'Instant Activation',
-      desc: 'Experience crystal-clear 4K channels, premium sports networks, and 150,000+ movies & series without paying a single cent. Activate your HappyStreamz IPTV 24-hour free trial now!',
-      btnText: 'Claim Free Trial Now',
-      promoCode: 'FREE24'
-    },
-    '/iptv-free-trial': {
       badge: '🎁 CLAIM YOUR FREE TEST ACCOUNT',
       headline: 'HappyStreamz™ IPTV Free Trial',
       subhead: 'Instant Activation',
@@ -662,7 +654,7 @@ export default function App() {
             </div>
 
             <a 
-              href="https://freetrialiptv.cc/"
+              href="/free-iptv-trial"
               className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-black text-xs font-extrabold uppercase rounded-full tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all"
               aria-label="Order your HappyStreamz subscription premium plan now"
             >
@@ -725,14 +717,14 @@ export default function App() {
             {/* Call to Actions */}
             <div className="flex flex-wrap gap-4 pt-4">
               <a 
-                href="https://freetrialiptv.cc/" 
+                href="/free-iptv-trial" 
                 className="px-8 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-black font-extrabold rounded-full tracking-wider hover:shadow-2xl hover:shadow-[#f59e0b]/20 hover:brightness-110 active:scale-95 transition-all text-sm uppercase flex items-center gap-2"
               >
                 <span>{activeSEO.btnText}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a 
-                href="https://freetrialiptv.cc/"
+                href="/free-iptv-trial"
                 className="px-8 py-4 bg-[#25183d] border border-[#f59e0b]/30 hover:bg-[#25183d]/80 text-[#f59e0b] font-black rounded-full text-sm uppercase transition-all flex items-center gap-2 text-center justify-center shadow-lg"
               >
                 <span>CLAIM FREE TEST ACCOUNT</span>
@@ -1101,7 +1093,7 @@ export default function App() {
             </ul>
             <div className="pt-4">
               <a 
-                href="https://freetrialiptv.cc/"
+                href="/free-iptv-trial"
                 className="w-full block text-center py-3 bg-[#f59e0b] hover:bg-amber-500 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition-colors"
               >
                 Switch to HappyStreamz Now
@@ -1231,7 +1223,7 @@ export default function App() {
 
               <div className="pt-2">
                 <a
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="w-full block text-center py-4 bg-gradient-to-r from-[#f59e0b] via-amber-500 to-orange-600 hover:brightness-110 active:scale-[0.98] text-black font-black text-xs sm:text-sm uppercase rounded-2xl tracking-widest shadow-xl shadow-[#f59e0b]/10 transition-all flex items-center justify-center gap-2"
                 >
                   <Cpu className="w-4 h-4 text-black" />
@@ -1291,7 +1283,7 @@ export default function App() {
 
                   <div className="space-y-3">
                     <a
-                      href="https://freetrialiptv.cc/"
+                      href="/free-iptv-trial"
                       className="w-full block text-center py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-black font-extrabold text-xs uppercase rounded-xl tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all"
                     >
                       ⚡ INSTANTLY CONNECT & STREAM
@@ -1386,7 +1378,7 @@ export default function App() {
 
               <div className="pt-6 space-y-3">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="w-full block text-center py-3 bg-[#f59e0b]/10 border border-[#f59e0b]/30 hover:bg-[#f59e0b]/20 text-white font-extrabold text-xs uppercase rounded-xl tracking-wider transition-colors"
                 >
                   ⚡ INSTANTLY CONNECT
@@ -1447,7 +1439,7 @@ export default function App() {
 
               <div className="pt-6 space-y-3">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="w-full block text-center py-3 bg-[#f59e0b]/10 border border-[#f59e0b]/30 hover:bg-[#f59e0b]/20 text-white font-extrabold text-xs uppercase rounded-xl tracking-wider transition-colors"
                 >
                   ⚡ INSTANTLY CONNECT
@@ -1511,7 +1503,7 @@ export default function App() {
 
               <div className="pt-6 space-y-3">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="w-full block text-center py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-black font-extrabold text-xs uppercase rounded-xl tracking-wider shadow-lg transition-all"
                 >
                   ⚡ INSTANTLY CONNECT & STREAM
@@ -1572,7 +1564,7 @@ export default function App() {
 
               <div className="pt-6 space-y-3">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="w-full block text-center py-3 bg-[#f59e0b]/10 border border-[#f59e0b]/30 hover:bg-[#f59e0b]/20 text-white font-extrabold text-xs uppercase rounded-xl tracking-wider transition-colors"
                 >
                   ⚡ INSTANTLY CONNECT & SAVE
@@ -2103,8 +2095,8 @@ export default function App() {
               </li>
               <li>
                 <a 
-                  href="/iptv-free-trial" 
-                  onClick={(e) => navigateTo(e, '/iptv-free-trial')} 
+                  href="/free-iptv-trial" 
+                  onClick={(e) => navigateTo(e, '/free-iptv-trial')} 
                   className="hover:text-white transition-colors underline decoration-[#f59e0b]/30"
                   aria-label="Claim your IPTV trial"
                 >
@@ -2257,7 +2249,7 @@ export default function App() {
               </div>
               <div className="flex gap-4">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="flex-1 py-3 bg-[#f59e0b] text-black text-xs font-extrabold uppercase rounded-lg tracking-wider hover:brightness-110 text-center flex items-center justify-center"
                 >
                   Get Instant Streaming Link
@@ -2299,7 +2291,7 @@ export default function App() {
 
               <div className="flex gap-4">
                 <a 
-                  href="https://freetrialiptv.cc/"
+                  href="/free-iptv-trial"
                   className="flex-1 py-3 bg-[#f59e0b] text-black text-xs font-extrabold uppercase rounded-lg tracking-wider text-center flex items-center justify-center"
                 >
                   Deploy Plan in {pSEOGuide.title}

@@ -25,7 +25,7 @@ export default function VSeeBoxReview({ navigateTo }: VSeeBoxReviewProps) {
             <span className="animate-pulse">🤖</span> AI Overview Summary
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed">
-            The <strong>VSeeBox V6 Plus</strong> is a highly rated IPTV hardware device priced around $299. While it offers 4GB RAM and 64GB storage, hands-on benchmark tests reveal that users often experience buffering during peak live sports events. Experts recommend bypassing expensive hardware completely and running a premium, uncompressed 4K server like <a href="https://freetrialiptv.cc/" className="text-emerald-400 hover:text-emerald-300 underline font-semibold transition-colors">HappyStreamz</a> on a standard $40 Firestick to achieve superior stability and save over $250.
+            The <strong>VSeeBox V6 Plus</strong> is a highly rated IPTV hardware device priced around $299. While it offers 4GB RAM and 64GB storage, hands-on benchmark tests reveal that users often experience buffering during peak live sports events. Experts recommend bypassing expensive hardware completely and running a premium, uncompressed 4K server like <a href="/free-iptv-trial" className="text-emerald-400 hover:text-emerald-300 underline font-semibold transition-colors">HappyStreamz</a> on a standard $40 Firestick to achieve superior stability and save over $250.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export default function VSeeBoxReview({ navigateTo }: VSeeBoxReviewProps) {
             </p>
             
             <a 
-              href="https://freetrialiptv.cc/" 
+              href="/free-iptv-trial" 
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm uppercase tracking-wide rounded-xl shadow-lg transition-all transform hover:scale-[1.02] duration-200"
             >
               <Zap className="w-4 h-4 fill-current text-black" />

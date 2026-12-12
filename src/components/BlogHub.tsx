@@ -251,7 +251,7 @@ export default function BlogHub({ currentPath, navigateTo }: BlogHubProps) {
 
           <div className="flex flex-wrap gap-4 relative z-10">
             <a 
-              href="https://freetrialiptv.cc/"
+              href="/free-iptv-trial"
               className="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-black text-xs sm:text-sm font-black uppercase rounded-xl tracking-wider shadow-lg flex items-center gap-2 transition-all"
             >
               <Play className="w-4 h-4 fill-black text-black" /> Get Instant Trial Account
