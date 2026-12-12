@@ -191,7 +191,28 @@ const generatePosts = (): BlogPost[] => {
   return posts;
 };
 
-export const BLOG_POSTS = generatePosts();
+export const SPECIAL_POSTS: BlogPost[] = [
+  {
+    slug: 'iptv-test-account-guide',
+    title: 'IPTV Test Account Guide: How to Set Up and Test IPTV in 2026',
+    category: 'Setup Guides',
+    excerpt: 'Learn how an IPTV test account works, identify Xtream Codes, M3U or MAG credentials, activate the trial safely, and fix common login errors.',
+    date: 'July 30, 2026',
+    readTime: '16 min read',
+    tags: ['IPTV test', 'IPTV test account', 'IPTV trial', 'Xtream Codes', 'M3U playlist', 'MAG portal', 'IPTV setup', 'IPTV troubleshooting']
+  },
+  {
+    slug: 'iptv-free-trial-checklist',
+    title: 'IPTV Free Trial Checklist: 15 Tests Before You Subscribe in 2026',
+    category: 'Setup Guides',
+    excerpt: 'Use this 15-point IPTV free trial checklist to test stream stability, channels, EPG, VOD, device compatibility, support, and security before paying.',
+    date: 'July 30, 2026',
+    readTime: '18 min read',
+    tags: ['IPTV free trial', 'IPTV test account', 'IPTV checklist', 'streaming quality', 'IPTV setup', 'IPTV troubleshooting']
+  }
+];
+
+export const BLOG_POSTS = [...SPECIAL_POSTS, ...generatePosts()];
 
 // Helper to find related posts
 export const getRelatedPosts = (currentSlug: string, category: string, limit = 3): BlogPost[] => {

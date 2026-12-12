@@ -17,7 +17,10 @@ function generate() {
     { path: '/iptv-72-hour-free-trial', priority: '0.90', changefreq: 'daily' },
     { path: '/happystreamz', priority: '0.90', changefreq: 'daily' },
     { path: '/reviews/vseebox-review', priority: '0.95', changefreq: 'weekly' },
+    { path: '/blog/iptv-test-account-guide', priority: '0.95', changefreq: 'daily' },
+    { path: '/blog/iptv-free-trial-checklist', priority: '0.95', changefreq: 'daily' },
     { path: '/blog', priority: '0.85', changefreq: 'daily' },
+    { path: '/sitemap', priority: '0.90', changefreq: 'daily' },
   ];
 
   for (const core of corePaths) {

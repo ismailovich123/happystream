@@ -15,6 +15,7 @@ import heroBg from './assets/images/hero_tv_streaming_1784211384492.jpg';
 import BlogHub from './components/BlogHub';
 import VSeeBoxReview from './components/VSeeBoxReview';
 import AISmartHub from './components/AISmartHub';
+import { SitemapPage } from './components/SitemapPage';
 import { BLOG_POSTS } from './blogData';
 import { SEO_LOCATIONS, SEO_DEVICES, SEO_CONTENT_STREAMS, formatKeyword, generateSEOContent } from './seoData';
 
@@ -176,6 +177,9 @@ export default function App() {
     if (currentPath === '/reviews/vseebox-review') {
       title = "VSeeBox V6 Plus Review (2026) | We Tested It So You Don't Have To";
       desc = "Our expert team spent 300+ hours hands-on testing the VSeeBox V6 Plus. See the real benchmark scores, hidden flaws, and why HappyStreamz is the ultimate alternative.";
+    } else if (currentPath === '/sitemap') {
+      title = "Complete Website Sitemap & HTML Page Directory | HappyStreamz™";
+      desc = "Browse all 290+ indexable HappyStreamz pages, instant free trial portals, device setup guides, location hubs, and blog articles in our complete HTML sitemap.";
     } else if (currentPath === '/blog') {
       title = "IPTV Free Trial & Streaming Guides | HappyStreamz™ Blog Hub";
       desc = "Get the ultimate IPTV setup tutorials, live sports streaming lists, VPN security tips, and test account guides. Explore 100+ professional streaming articles.";
@@ -673,6 +677,8 @@ export default function App() {
         <BlogHub currentPath={currentPath} navigateTo={navigateTo} />
       ) : currentPath === '/reviews/vseebox-review' ? (
         <VSeeBoxReview navigateTo={navigateTo} />
+      ) : currentPath === '/sitemap' ? (
+        <SitemapPage navigateTo={navigateTo} />
       ) : (
         <>
           <section 
@@ -2037,7 +2043,7 @@ export default function App() {
 
       {/* Main Footer */}
       <footer className="bg-black/80 py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10" aria-label="Main Website Footer">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           
           {/* About Column */}
           <div className="space-y-4">
@@ -2138,6 +2144,57 @@ export default function App() {
             </ul>
           </div>
 
+          {/* Sitemap & Indexing Column */}
+          <div className="space-y-4">
+            <h4 className="text-xs uppercase font-extrabold text-[#f59e0b] tracking-wider">Sitemap & Index</h4>
+            <ul className="space-y-2 text-xs text-gray-400">
+              <li>
+                <a 
+                  href="/sitemap" 
+                  onClick={(e) => navigateTo(e, '/sitemap')} 
+                  className="hover:text-amber-300 text-white font-bold transition-colors flex items-center gap-1.5"
+                  aria-label="View complete HTML Website Sitemap"
+                >
+                  <Sparkles className="w-3 h-3 text-[#f59e0b]" />
+                  <span>HTML Site Index (290+ Pages)</span>
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/sitemap.xml" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline text-amber-400/90"
+                  aria-label="View Google Search Console XML Sitemap"
+                >
+                  XML Sitemap (sitemap.xml)
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/urls-to-submit.txt" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline"
+                  aria-label="View flat URLs list file for indexing"
+                >
+                  URLs Submission File (.txt)
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/robots.txt" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline"
+                  aria-label="View Robots.txt crawler policy"
+                >
+                  Robots.txt Policy
+                </a>
+              </li>
+            </ul>
+          </div>
+
           {/* Legal Compliance Disclaimer */}
           <div className="space-y-4">
             <h4 className="text-xs uppercase font-extrabold text-red-500 tracking-wider">Copyright & DMCA</h4>
@@ -2152,12 +2209,16 @@ export default function App() {
           <div>
             © 2026-2027 HappyStreamz Ltd. All Rights Reserved worldwide.
           </div>
-          <div className="flex gap-4">
-            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-300" aria-label="View Privacy Policy details">Privacy Policy</a>
+          <div className="flex flex-wrap justify-center gap-3 text-gray-400">
+            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-200" aria-label="View Privacy Policy details">Privacy Policy</a>
             <span>•</span>
-            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-300" aria-label="View Terms of Use agreements">Terms of Use</a>
+            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-200" aria-label="View Terms of Use agreements">Terms of Use</a>
             <span>•</span>
-            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-300" aria-label="View Refund Policy rules">Refund Policy</a>
+            <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="hover:text-gray-200" aria-label="View Refund Policy rules">Refund Policy</a>
+            <span>•</span>
+            <a href="/sitemap" onClick={(e) => navigateTo(e, '/sitemap')} className="hover:text-[#f59e0b] font-bold text-amber-400" aria-label="View HTML Sitemap">HTML Sitemap</a>
+            <span>•</span>
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-[#f59e0b] font-bold" aria-label="View XML Sitemap">XML Sitemap</a>
           </div>
         </div>
       </footer>

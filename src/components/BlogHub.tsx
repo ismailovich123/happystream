@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { BLOG_POSTS, BlogPost, getBlogPostContent, getRelatedPosts } from '../blogData';
+import IptvFreeTrialChecklistArticle from './IptvFreeTrialChecklistArticle';
+import IptvTestAccountGuideArticle from './IptvTestAccountGuideArticle';
 import { 
   BookOpen, 
   Cpu, 
@@ -133,6 +135,13 @@ export default function BlogHub({ currentPath, navigateTo }: BlogHubProps) {
 
   // Render Post Detail View
   if (activePost) {
+    if (activePost.slug === 'iptv-test-account-guide') {
+      return <IptvTestAccountGuideArticle navigateTo={navigateTo} />;
+    }
+    if (activePost.slug === 'iptv-free-trial-checklist') {
+      return <IptvFreeTrialChecklistArticle navigateTo={navigateTo} />;
+    }
+
     const { intro, sections, conclusion } = getBlogPostContent(activePost);
     const related = getRelatedPosts(activePost.slug, activePost.category);
 

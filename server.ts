@@ -1,8 +1,11 @@
 import express from "express";
 import path from "path";
+import fs from "fs";
+import compression from "compression";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { renderSeoHtml } from "./serverSeo";
 
 dotenv.config();
 
@@ -10,17 +13,50 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // Body parser
+  // 1. Enable Gzip/Brotli Compression for all HTTP responses
+  app.use(compression());
+
+  // 2. Strict Security Headers: HSTS Enforcer (Max-Age 1 Year + includeSubDomains + preload)
+  app.use((req, res, next) => {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+    next();
+  });
+
+  // 3. 301 Canonical Redirect Middleware: HTTP -> HTTPS & www -> non-www & true duplicate paths
+  app.use((req, res, next) => {
+    const host = (req.headers.host || "").toLowerCase();
+    const proto = (req.headers["x-forwarded-proto"] as string || req.protocol).toLowerCase();
+
+    const isWww = host.startsWith("www.");
+    const isHttp = proto === "http";
+
+    if (isWww || isHttp) {
+      const cleanHost = host.replace(/^www\./, "");
+      const canonicalTarget = `https://${cleanHost}${req.originalUrl}`;
+      return res.redirect(301, canonicalTarget);
+    }
+
+    // 301 Redirect for true duplicate trial paths to primary canonical URL
+    const cleanPath = req.path.toLowerCase().replace(/\/$/, "");
+    if (cleanPath === "/iptv-free-trial") {
+      return res.redirect(301, "https://happystreamz.ai.studio/free-iptv-trial");
+    }
+    next();
+  });
+
+  // 4. Body parser
   app.use(express.json());
 
-  // API Route: Secure Server-Side Gemini 3.5 Flash AI Summary & Streaming Report
+  // 5. Explicit static file serving from public directory (sitemaps, robots.txt, assets)
+  app.use(express.static(path.join(process.cwd(), 'public')));
+
+  // 6. API Route: Secure Server-Side Gemini 3.5 Flash AI Summary & Streaming Report
   app.post("/api/ai-summary", async (req, res) => {
     try {
       const { device, location, contentStream, customPrompt } = req.body;
       
       const apiKey = process.env.GEMINI_API_KEY;
       if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
-        // Return a high-quality, pre-computed fallback response if the API key is not configured or in template mode
         return res.json({
           summary: `### 🤖 HappyStreamz™ AI Streaming Report (Offline Mode)
           
@@ -53,7 +89,6 @@ async function startServer() {
         });
       }
 
-      // Initialize Gemini Client with standard User-Agent for AI Studio Build telemetry
       const ai = new GoogleGenAI({
         apiKey: apiKey,
         httpOptions: {
@@ -63,7 +98,6 @@ async function startServer() {
         }
       });
 
-      // Construct a professional prompt matching the user's pSEO context (Device, Location, Content)
       const prompt = `You are the ultimate HappyStreamz AI Streaming Optimizer & Geolocation Expert for 2026.
 Generate an expert, high-authority, and engaging custom IPTV streaming report based on the following user settings:
 - Selected Device/Hardware: ${device || "Standard Streaming Device"}
@@ -94,20 +128,66 @@ Keep the tone professional, reassuring, and highly optimized for E-E-A-T. Do not
     }
   });
 
-  // Vite middleware for development vs static asset serving for production
+  // 7. Vite middleware for development vs static asset serving for production
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa",
+      appType: "custom",
     });
     app.use(vite.middlewares);
+    app.get('*', async (req, res, next) => {
+      try {
+        const url = req.originalUrl;
+        const templatePath = path.resolve(process.cwd(), 'index.html');
+        if (!fs.existsSync(templatePath)) {
+          return next();
+        }
+        let template = fs.readFileSync(templatePath, 'utf-8');
+        template = await vite.transformIndexHtml(url, template);
+        try {
+          const seoHtml = renderSeoHtml(template, req.path);
+          return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(seoHtml);
+        } catch (seoErr) {
+          console.error("SEO Render Error in Dev Mode:", seoErr);
+          return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(template);
+        }
+      } catch (e) {
+        vite.ssrFixStacktrace(e as Error);
+        next(e);
+      }
+    });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    const indexHtmlPath = path.join(distPath, 'index.html');
+    app.use(express.static(distPath, { index: false }));
     app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      try {
+        if (fs.existsSync(indexHtmlPath)) {
+          const template = fs.readFileSync(indexHtmlPath, 'utf-8');
+          try {
+            const seoHtml = renderSeoHtml(template, req.path);
+            return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(seoHtml);
+          } catch (seoErr) {
+            console.error("SEO Render Error in Prod Mode:", seoErr);
+            return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(template);
+          }
+        } else {
+          return res.status(404).send('Not Found');
+        }
+      } catch (err) {
+        console.error("Prod Wildcard Route Error:", err);
+        return res.status(500).send('<!DOCTYPE html><html><body><h1>Server Error</h1><p>HappyStreamz Server Error</p></body></html>');
+      }
     });
   }
+
+  // 8. Global Express Error Handler Middleware
+  app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    console.error("Global Unhandled Express Error:", err);
+    if (!res.headersSent) {
+      res.status(500).send('<!DOCTYPE html><html><body><h1>500 Internal Server Error</h1><p>HappyStreamz service is currently recovering. Please reload the page.</p></body></html>');
+    }
+  });
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
