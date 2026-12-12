@@ -209,6 +209,33 @@ export const SPECIAL_POSTS: BlogPost[] = [
     date: 'July 30, 2026',
     readTime: '18 min read',
     tags: ['IPTV free trial', 'IPTV test account', 'IPTV checklist', 'streaming quality', 'IPTV setup', 'IPTV troubleshooting']
+  },
+  {
+    slug: 'hot-player-mac-activation-guide',
+    title: 'Hot Player MAC Address Activation & Playlist Setup Guide (2026)',
+    category: 'Setup Guides',
+    excerpt: 'Step-by-step fix for Hot Player "MAC address is not associated with playlist", Xtream/M3U binding, and 1-year Premium activation on Smart TV & Android TV.',
+    date: 'December 12, 2026',
+    readTime: '10 min read',
+    tags: ['Hot Player', 'MAC address playlist', 'HappyStreamz setup', 'Smart TV IPTV', 'Android TV']
+  },
+  {
+    slug: 'firestick-4k-downloader-setup-2026',
+    title: 'Firestick 4K & Downloader Setup Guide for TiviMate & Hot Player (2026)',
+    category: 'Setup Guides',
+    excerpt: 'Install TiviMate, Hot Player, or IPTV Smarters Pro cleanly on Firestick 4K Max via Downloader, fix ISP throttling on Xfinity/AT&T, and load 7-day EPG.',
+    date: 'December 12, 2026',
+    readTime: '12 min read',
+    tags: ['Firestick 4K', 'Downloader app', 'TiviMate setup', 'Xfinity buffering fix']
+  },
+  {
+    slug: 'happystreamz-standard-vs-premium-pricing',
+    title: 'HappyStreamz Plans 2026: 24h Test ($2.99), Standard ($69) vs Premium ($79)',
+    category: 'Reviews & Tech',
+    excerpt: 'Transparent comparison of HappyStreamz 24-hour live test ($2.99), 1 Year Standard ($69), and 1 Year Premium ($79 with Hot Player MAC & TiviMate setup).',
+    date: 'December 12, 2026',
+    readTime: '8 min read',
+    tags: ['HappyStreamz pricing', '$69 Standard', '$79 Premium', 'Hot Player MAC activation']
   }
 ];
 

@@ -79,46 +79,64 @@ export function getPageSeoData(requestPath: string): PageSeoData {
   if (['/free-iptv-trial', '/iptv-72-hour-free-trial'].includes(cleanPath)) {
     const is72h = cleanPath.includes('72-hour');
     const title = is72h 
-      ? 'IPTV 72-Hour Free Trial - Extended Test | HappyStreamz™'
-      : 'IPTV Free Trial 2026 - Instant 24H Test | HappyStreamz™';
-    const description = 'Claim your HappyStreamz IPTV free trial today. Experience crystal-clear 4K channels and stable live streaming with instant account activation.';
+      ? '72-Hour Extended IPTV Test Guide | HappyStreamz'
+      : 'HappyStreamz 24h Live Test ($2.99) & Setup Guide';
+    const description = 'Start your HappyStreamz 24-hour live IPTV test ($2.99) with full 4K channels, 150,000+ VOD, Hot Player MAC activation, TiviMate and Firestick support.';
     const h1 = is72h 
-      ? 'HappyStreamz™ 72-Hour Extended IPTV Free Trial' 
-      : 'HappyStreamz™ Instant 24H IPTV Free Trial Test Account';
+      ? 'HappyStreamz 72-Hour Extended Live IPTV Test & Evaluation Guide' 
+      : 'HappyStreamz 24-Hour Live Test ($2.99) — Instant Activation & Player Setup';
     const bodyHtml = `
       <header>
         <h1>${h1}</h1>
-        <p>Test the world's most stable IPTV infrastructure completely risk-free. Instant credentials sent straight to your email or WhatsApp.</p>
+        <p class="sm-lead">Test HappyStreamz on your own home internet, Firestick 4K, Smart TV, or Hot Player set-top box before choosing an annual plan. Full 4K/HD channels, 150,000+ VOD titles, and 7-day EPG are unlocked immediately upon activation.</p>
+        <p class="sm-note"><time datetime="2026-12-12">Updated 12 December 2026</time></p>
         <nav>
           <a href="/">Home</a> |
-          <a href="/sitemap">Website Sitemap</a> |
-          <a href="/blog">Streaming Guides</a>
+          <a href="/blog/hot-player-mac-activation-guide">Hot Player MAC Guide</a> |
+          <a href="/blog/happystreamz-standard-vs-premium-pricing">Standard $69 vs Premium $79</a> |
+          <a href="/blog">Streaming Guides</a> |
+          <a href="/sitemap">Sitemap</a>
         </nav>
       </header>
       <main>
         <section>
-          <h2>What is Included in Your Free IPTV Test Account?</h2>
-          <p>When you request a trial account with HappyStreamz, you receive unrestricted access to our complete subscription features for ${is72h ? '72 hours' : '24 hours'}.</p>
+          <h2>What Is Included in Your 24-Hour Live Test ($2.99)?</h2>
+          <p>A controlled ${is72h ? '72-hour' : '24-hour'} live test removes guesswork. Unlike crowded free trial servers that freeze at kick-off, our $2.99 live test allocates dedicated edge bandwidth so you can verify peak-hour stability on Xfinity, AT&amp;T Fiber, Spectrum, Verizon, or UK/Canadian broadband.</p>
           <ul>
-            <li>Full access to 30,000+ live TV channels in 4K, FHD, and HD quality.</li>
-            <li>Unrestricted access to 150,000+ movies, TV series, and catch-up VOD.</li>
-            <li>Live PPV events, sports channels, and local network feeds.</li>
-            <li>Compatible with IPTV Smarters Pro, TiviMate, Downloader, and MAG devices.</li>
+            <li>30,000+ live channels including NFL, NBA, UFC PPV, Premier League, Champions League, MLB, and regional US/UK/CA networks.</li>
+            <li>150,000+ movies and series in 4K UHD, 1080p FHD, and adaptive HD with English subtitles.</li>
+            <li>Complete XMLTV 7-day EPG and Catch-Up replay support across major sports and news channels.</li>
+            <li>Compatible with Hot Player MAC, TiviMate, IPTV Smarters Pro, Downloader, Nvidia Shield, Firestick 4K, Samsung/LG TVs, and Apple TV.</li>
           </ul>
         </section>
         <section>
-          <h2>How to Activate Your Test Account</h2>
+          <h2>Plans After Testing: Standard ($69/yr) vs Premium ($79/yr)</h2>
+          <table>
+            <thead><tr><th scope="col">Plan</th><th scope="col">Price (USD)</th><th scope="col">Included Setup &amp; Features</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">24-Hour Live Test</th><td>$2.99</td><td>Full 24h access on 1 device; credited toward annual upgrade on request.</td></tr>
+              <tr><th scope="row">1 Year Standard</th><td>$69.00</td><td>12 months, Xtream Codes / M3U login, full EPG, TiviMate &amp; Smarters compatible.</td></tr>
+              <tr><th scope="row">1 Year Premium</th><td>$79.00</td><td>Everything in Standard + Hot Player MAC playlist binding + technician TiviMate &amp; Firestick 4K Downloader setup.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>How Do You Activate Your HappyStreamz Test in Under 5 Minutes?</h2>
           <ol>
-            <li>Select your preferred streaming hardware (Firestick, Smart TV, Android Box, PC).</li>
-            <li>Install your favorite player application (e.g. TiviMate or IPTV Smarters).</li>
-            <li>Enter your Xtream Codes API server credentials provided in your test email.</li>
-            <li>Enjoy seamless 4K streaming with zero freezing or buffering!</li>
+            <li>Message support on WhatsApp (<a class="sm-cta" href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20want%20to%20start%20the%2024-hour%20live%20test%20for%202.99%20USD">Start 24h Live Test on WhatsApp</a>) with your device name or Hot Player MAC address.</li>
+            <li>Receive your Xtream Codes host, username, and password — or direct MAC playlist association for Hot Player.</li>
+            <li>Open TiviMate, IPTV Smarters Pro, or Hot Player, let the EPG sync for 45 seconds, and test your favorite live sports and VOD channels.</li>
           </ol>
-          <p><a href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20want%20to%20request%20the%20IPTV%20free%20trial%20account%20today">Request your HappyStreamz trial account on WhatsApp</a></p>
+          <h3>Does the 24-hour test require recurring billing?</h3>
+          <p>No. You pay $2.99 once for the live test window with zero automatic renewal traps. After testing, choose Standard ($69/yr) or Premium ($79/yr) only if stream quality meets your expectations.</p>
+          <h3>How should you stress-test HappyStreamz during the 24-hour window?</h3>
+          <p>Run your test during live evening sports or peak network hours (7:00 PM to 11:00 PM EST) on the exact screen you intend to use long term. Check channel zapping speed between HD and 4K UHD feeds, confirm full 7-day EPG schedule alignment for US, UK, and Canadian time zones, inspect audio sync on live broadcasts, and test two or three VOD titles with English subtitles enabled. If you use a set-top box or Smart TV app such as Hot Player, keep a 5 GHz Wi-Fi or wired Ethernet connection active and test switching between primary and backup sports feeds.</p>
+          <h3>Which internet speed and DNS settings prevent buffering?</h3>
+          <p>Maintain at least 15 Mbps downstream for 1080p Full HD and 25+ Mbps for 4K UHD streams. On Xfinity, AT&amp;T Fiber, Spectrum, or Verizon routers, setting primary DNS to Cloudflare (1.1.1.1) or Google (8.8.8.8) avoids slow ISP resolvers and ensures sub-second playlist refreshes on Firestick 4K, Nvidia Shield, Apple TV, Samsung Tizen, and LG webOS televisions.</p>
         </section>
       </main>
       <footer>
-        <p><a href="/">Return to HappyStreamz Homepage</a> | <a href="/sitemap">Explore Full Sitemap</a></p>
+        <p><a href="/">Return to HappyStreamz Homepage</a> | <a href="/blog/hot-player-mac-activation-guide">Hot Player MAC Fix</a> | <a href="/sitemap">Explore Full Sitemap</a></p>
       </footer>
     `;
     return { title, description, canonicalUrl, h1, bodyHtml };
@@ -864,6 +882,138 @@ export function getPageSeoData(requestPath: string): PageSeoData {
           <footer>
             <p><a href="/blog">Back to Blog Hub</a> | <a href="/sitemap">View Full Sitemap</a></p>
           </footer>
+        `;
+        return { title, description, canonicalUrl, h1, bodyHtml };
+      }
+
+      if (slug === 'hot-player-mac-activation-guide') {
+        const title = 'Hot Player MAC Activation & Playlist Fix (2026)';
+        const description = 'Fix MAC address not associated with playlist in Hot Player fast. Bind Xtream or M3U credentials and activate HappyStreamz Premium ($79/yr).';
+        const h1 = 'Hot Player MAC Address Activation & Playlist Setup Guide (2026)';
+        const bodyHtml = `
+          <header>
+            <h1>${h1}</h1>
+            <p class="sm-lead">If Hot Player displays MAC address is not associated with playlist, your app needs playlist binding on the player portal before streams appear. Follow these steps or let our team bind your MAC during 24h Test ($2.99) or 1 Year Premium ($79) setup.</p>
+            <p class="sm-note"><time datetime="2026-12-12">Updated 12 December 2026</time></p>
+            <nav><a href="/">Home</a> | <a href="/free-iptv-trial">24h Live Test ($2.99)</a> | <a href="/blog/happystreamz-standard-vs-premium-pricing">Standard $69 vs Premium $79</a> | <a href="/blog">Blog Hub</a></nav>
+          </header>
+          <main><article>
+            <section>
+              <h2>Why Does Hot Player Say MAC Address Is Not Associated With Playlist?</h2>
+              <p>Hot Player reads playlists remotely using the unique Device ID / MAC address displayed on your TV screen (for example <code>AB:12:34:56:78:90</code>). Installing the app alone leaves the playlist empty until your M3U or Xtream URL is linked to that exact MAC inside the player portal.</p>
+              <ol>
+                <li>Open Hot Player on your Android TV, Samsung Smart TV, or LG Smart TV and write down your MAC address and Device Key shown on screen.</li>
+                <li>Send a photo of your screen or type your exact MAC on WhatsApp (<a class="sm-cta" href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20please%20help%20activate%20my%20Hot%20Player%20MAC%20playlist">Get Hot Player MAC Help on WhatsApp</a>).</li>
+                <li>Once linked, restart Hot Player or press Reload Playlist to pull 30,000+ live channels, 150,000+ VOD titles, and 7-day EPG automatically.</li>
+              </ol>
+            </section>
+            <section>
+              <h2>Hot Player App License vs HappyStreamz Subscription</h2>
+              <p>Hot Player software includes a short player trial before requiring its own app license, separate from your HappyStreamz channel line. With our <strong>1 Year Premium ($79.00)</strong> package, a technician handles playlist upload, EPG sync, and Hot Player / TiviMate troubleshooting for you, whereas <strong>1 Year Standard ($69.00)</strong> suits self-service users who prefer entering Xtream credentials directly.</p>
+              <h3>Which common MAC input mistakes cause playlist binding errors?</h3>
+              <ul>
+                <li>Confusing the letter O with zero (0), or mistaking B for 8 when reading the TV screen across the room — valid MAC characters only use 0–9 and A–F.</li>
+                <li>Leaving trailing spaces when copying an M3U link or Xtream server host URL.</li>
+                <li>Failing to fully close and relaunch Hot Player after the playlist upload completes on the portal.</li>
+                <li>Testing over weak 2.4 GHz Wi-Fi instead of 5 GHz Wi-Fi or wired Ethernet during live NFL, NBA, Premier League, or UFC broadcasts.</li>
+              </ul>
+              <h3>Can you switch from Hot Player trial to a full year without losing favorites?</h3>
+              <p>Yes. When upgrading from the $2.99 24-hour live test or an initial 30-day Hot Player activation window to our 1 Year Standard ($69) or 1 Year Premium ($79) plan, keep the exact same MAC address and request a seamless renewal on the same WhatsApp thread so your channel groups, EPG alignment, and favorites stay intact.</p>
+              <h3>What should you check if Hot Player loads channels slowly or shows an empty EPG?</h3>
+              <p>An empty Electronic Program Guide or slow playlist load in Hot Player usually traces back to cached DNS entries on older Samsung Tizen or LG webOS televisions rather than a dead stream server. Open your TV network settings, switch DNS manually to 1.1.1.1 (Cloudflare) or 8.8.8.8 (Google), unplug the television from wall power for thirty seconds so RAM clears completely, and then relaunch Hot Player. Once the playlist refreshes, run a 10-minute stability check on a 60fps sports network and one 4K movie on demand before ending your test session.</p>
+            </section>
+          </article></main>
+          <footer><p><a href="/">Homepage</a> | <a href="/free-iptv-trial">Start $2.99 Live Test</a> | <a href="/blog/firestick-4k-downloader-setup-2026">Firestick 4K Downloader Guide</a> | <a href="/sitemap">Sitemap</a></p></footer>
+        `;
+        return { title, description, canonicalUrl, h1, bodyHtml };
+      }
+
+      if (slug === 'firestick-4k-downloader-setup-2026') {
+        const title = 'Firestick 4K & Downloader Setup for IPTV (2026)';
+        const description = 'Install TiviMate, Hot Player, or IPTV Smarters Pro on Firestick 4K Max with Downloader, fix ISP throttling, and load 4K sports channels.';
+        const h1 = 'Firestick 4K & Downloader Setup Guide for TiviMate & Hot Player (2026)';
+        const bodyHtml = `
+          <header>
+            <h1>${h1}</h1>
+            <p class="sm-lead">Configure Amazon Fire TV Stick 4K and Firestick 4K Max in five minutes using Downloader, TiviMate Companion, or IPTV Smarters Pro for crisp 60fps NFL, NBA, UFC, and 4K cinema playback.</p>
+            <p class="sm-note"><time datetime="2026-12-12">Updated 12 December 2026</time></p>
+            <nav><a href="/">Home</a> | <a href="/free-iptv-trial">24h Test ($2.99)</a> | <a href="/blog/hot-player-mac-activation-guide">Hot Player MAC Guide</a> | <a href="/blog">Blog Hub</a></nav>
+          </header>
+          <main><article>
+            <section>
+              <h2>How Do You Prepare Firestick 4K Before Installing IPTV Players?</h2>
+              <p>Amazon blocks third-party APK installs until Developer Options are enabled. Unlocking Install Unknown Apps for Downloader takes under sixty seconds and prevents parse errors on Fire OS 7 and Fire OS 8 devices across the United States, United Kingdom, and Canada.</p>
+              <ol>
+                <li>From the Firestick Home screen, open <strong>Find &rarr; Search</strong> and install the orange <strong>Downloader</strong> app by AFTVnews.</li>
+                <li>Open <strong>Settings &rarr; My Fire TV &rarr; About</strong> and click your Fire TV Stick name seven times until Developer Options unlocks.</li>
+                <li>Go to <strong>Developer Options &rarr; Install Unknown Apps</strong> and turn Downloader ON.</li>
+                <li>Launch Downloader, fetch TiviMate, Hot Player, or IPTV Smarters Pro, and log in using Xtream Codes API credentials from HappyStreamz.</li>
+              </ol>
+            </section>
+            <section>
+              <h2>How Do You Stop Firestick Buffering on Xfinity, AT&amp;T &amp; Spectrum?</h2>
+              <p>Most evening freezes on US residential broadband happen because of 2.4 GHz Wi-Fi congestion, low stick storage, or aggressive ISP DNS routing rather than server capacity. Following a short pre-match checklist removes 90% of stutter before kick-off.</p>
+              <ul>
+                <li>Connect to 5 GHz Wi-Fi or an OTG Ethernet adapter for 25+ Mbps sustained throughput on 4K UHD streams.</li>
+                <li>Set router DNS to Cloudflare (1.1.1.1) or Google (8.8.8.8) if channels stall during Sunday NFL games or UFC PPV events.</li>
+                <li>Keep at least 1.5 GB free storage on your Firestick, turn on Hardware Decoding (HW+), and clear player cache monthly.</li>
+                <li>If you prefer technician assistance, choose our 1 Year Premium ($79) plan so Downloader installation and TiviMate EPG mapping are guided step by step.</li>
+              </ul>
+              <h3>Which player works better on Firestick 4K Max: TiviMate or Hot Player?</h3>
+              <p>Both players perform smoothly on Fire OS, yet they serve different households. TiviMate stands out for heavy sports viewers who want custom multi-screen split views, fast category hiding, scheduled XMLTV EPG updates, and instant catch-up scrubbing on Nvidia Shield or Firestick 4K Max. Hot Player offers simpler single-screen remote navigation and remote MAC playlist updates pushed directly from our support desk — making Hot Player ideal for living room televisions where family members just want channels ready without typing Xtream server URLs.</p>
+              <h3>Should you start with the 24-hour live test on Firestick 4K?</h3>
+              <p>Yes. Paying $2.99 for a 24-hour live test lets you verify your exact Firestick model, HDMI 2.0 receiver handshake, and peak-hour Xfinity or AT&amp;T routing before upgrading to 1 Year Standard ($69) or 1 Year Premium ($79).</p>
+              <h3>What Downloader settings and Firestick RAM habits prevent evening stream crashes?</h3>
+              <p>Before installing new IPTV builds on Firestick 4K or Firestick 4K Max, force-stop background streaming apps like Prime Video, Netflix, and Twitch that quietly hold 300 MB to 500 MB of system RAM. Disable Amazon Featured Content auto-play under Preferences &rarr; Featured Content, enable ADB Debugging if you capture log diagnostics, and switch your television HDMI port to Game or PC low-latency mode to keep frame pacing smooth at 60fps. Once Xtream Codes credentials are active, toggle Hardware (HW) or Hardware+ decoding inside TiviMate or IPTV Smarters Pro and verify that audio passthrough matches your soundbar or AV receiver over eARC.</p>
+              <p><a class="sm-cta" href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20need%20Firestick%204K%20Downloader%20setup%20help">Ask for Firestick Setup Help on WhatsApp</a></p>
+            </section>
+          </article></main>
+          <footer><p><a href="/">Homepage</a> | <a href="/free-iptv-trial">Start $2.99 Live Test</a> | <a href="/blog/happystreamz-standard-vs-premium-pricing">Standard vs Premium</a> | <a href="/sitemap">Sitemap</a></p></footer>
+        `;
+        return { title, description, canonicalUrl, h1, bodyHtml };
+      }
+
+      if (slug === 'happystreamz-standard-vs-premium-pricing') {
+        const title = 'HappyStreamz Plans: $2.99 Test, $69 vs $79';
+        const description = 'Compare HappyStreamz 24-hour live test ($2.99), 1 Year Standard ($69), and 1 Year Premium ($79 with Hot Player MAC & TiviMate setup).';
+        const h1 = 'HappyStreamz Plans 2026: 24h Test ($2.99), Standard ($69) vs Premium ($79)';
+        const bodyHtml = `
+          <header>
+            <h1>${h1}</h1>
+            <p class="sm-lead">Compare every HappyStreamz plan side by side so you only pay for what you actually use — whether you want a quick $2.99 24-hour live test, self-service $69 Standard, or technician-assisted $79 Premium with Hot Player MAC binding.</p>
+            <p class="sm-note"><time datetime="2026-12-12">Updated 12 December 2026</time></p>
+            <nav><a href="/">Home</a> | <a href="/free-iptv-trial">Start $2.99 Test</a> | <a href="/blog/hot-player-mac-activation-guide">Hot Player MAC</a> | <a href="/blog">Blog Hub</a></nav>
+          </header>
+          <main><article>
+            <section>
+              <h2>Which HappyStreamz Annual Plan Should You Choose ($69 vs $79)?</h2>
+              <p>Both annual plans include the identical 30,000+ live channels, 150,000+ VOD library, 7-day XMLTV EPG, Catch-Up replay, and Anti-Freeze v4.2 CDN routing. The $10 difference covers hands-on Hot Player MAC playlist binding and custom TiviMate or Firestick 4K Downloader setup assistance over WhatsApp.</p>
+              <table>
+                <thead><tr><th scope="col">Feature</th><th scope="col">24h Live Test ($2.99)</th><th scope="col">1 Year Standard ($69)</th><th scope="col">1 Year Premium ($79)</th></tr></thead>
+                <tbody>
+                  <tr><td>Access Duration</td><td>24 Hours</td><td>12 Months</td><td>12 Months</td></tr>
+                  <tr><td>30,000+ Live Channels &amp; 150,000+ VOD</td><td>Full Access</td><td>Full Access</td><td>Full Access</td></tr>
+                  <tr><td>Xtream Codes + M3U + 7-Day EPG</td><td>Included</td><td>Included</td><td>Included</td></tr>
+                  <tr><td>Hot Player MAC Activation</td><td>Assisted on Request</td><td>Self-Service</td><td>Technician Included</td></tr>
+                  <tr><td>Firestick 4K &amp; TiviMate Setup</td><td>Guide Included</td><td>Self-Service</td><td>Technician Included</td></tr>
+                </tbody>
+              </table>
+              <h3>When should you start with the $2.99 24-hour live test first?</h3>
+              <p>Start with the $2.99 live test whenever you want to benchmark stream stability on your own Smart TV, Firestick 4K, Nvidia Shield, or Hot Player before spending $69 or $79 for a full year. Once your test confirms zero buffering on peak-hour NFL, NBA, Premier League, or UFC streams, ask on WhatsApp to move straight into your annual plan.</p>
+              <h3>What devices work on both Standard and Premium?</h3>
+              <ul>
+                <li>Amazon Firestick 4K, Firestick 4K Max, and Fire TV Cube (via Downloader, TiviMate, or IPTV Smarters Pro).</li>
+                <li>Samsung Tizen and LG webOS Smart TVs (via Hot Player MAC or Smart STB apps).</li>
+                <li>Android TV boxes, Nvidia Shield TV Pro, Formuler Z11, Apple TV 4K, iOS, macOS, and Windows PC.</li>
+              </ul>
+              <h3>How fast are credentials delivered after choosing Standard or Premium?</h3>
+              <p>After selecting your plan via WhatsApp, most Xtream Codes credentials and Hot Player MAC playlist bindings are completed within five to fifteen minutes. Unlike automated ticket queues that take 24 hours to reply when an error appears, our WhatsApp support desk verifies your stream online, helps match EPG time offsets for US Eastern, Central, Pacific, or UK time zones, and provides mirror CDN backups if an ISP blocks a default route during live pay-per-view events. Remember that one subscription includes one concurrent active connection unless you specifically request a multi-screen household bundle upfront.</p>
+              <h3>Can you upgrade from 1 Year Standard ($69) to Premium ($79) or add an extra screen later?</h3>
+              <p>Yes. Every HappyStreamz Standard subscriber keeps full access to the exact same Anti-Freeze v4.2 live channel clusters, 4K UHD sports feeds, and 150,000+ VOD catalog as Premium subscribers. If you later buy a new Samsung Tizen television, upgrade to a Firestick 4K Max, or want technician help transferring a Hot Player MAC address or mapping TiviMate custom groups, you can request assisted setup on the same WhatsApp support thread without losing existing favorites or watch history. Adding a second concurrent connection for a bedroom TV or family member can also be arranged on request before big weekend pay-per-view schedules begin.</p>
+              <p><a class="sm-cta" href="https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20want%20to%20compare%20the%2069%20Standard%20and%2079%20Premium%20plans">Message HappyStreamz on WhatsApp</a></p>
+            </section>
+          </article></main>
+          <footer><p><a href="/">Homepage</a> | <a href="/free-iptv-trial">24h Live Test</a> | <a href="/blog/firestick-4k-downloader-setup-2026">Firestick 4K Guide</a> | <a href="/sitemap">Sitemap</a></p></footer>
         `;
         return { title, description, canonicalUrl, h1, bodyHtml };
       }

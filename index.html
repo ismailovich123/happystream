@@ -15,11 +15,15 @@
 
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Canonical URL Link (Prevention of Duplicate Content) -->
+    <!-- Canonical & Hreflang -->
     <link id="canonical-link" rel="canonical" href="https://happystreamz.ai.studio/" />
+    <link rel="alternate" hreflang="en-US" href="https://happystreamz.ai.studio/" />
+    <link rel="alternate" hreflang="en-GB" href="https://happystreamz.ai.studio/" />
+    <link rel="alternate" hreflang="en-CA" href="https://happystreamz.ai.studio/" />
+    <link rel="alternate" hreflang="x-default" href="https://happystreamz.ai.studio/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -28,13 +32,13 @@
     <meta id="og-title" property="og:title" content="HappyStreamz IPTV - 4K Live TV, Movies and Sports 2026" />
     <meta id="og-description" property="og:description" content="HappyStreamz IPTV streams 30,000+ live channels and 150,000+ movies in 4K UHD, with a 24-hour live test for $2.99 and instant WhatsApp activation." />
     <meta id="og-url" property="og:url" content="https://happystreamz.ai.studio/" />
-    <meta id="og-image" property="og:image" content="/images/social-preview.webp" />
+    <meta id="og-image" property="og:image" content="https://happystreamz.ai.studio/og-image.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta id="twitter-title" name="twitter:title" content="HappyStreamz IPTV - 4K Live TV, Movies and Sports 2026" />
     <meta id="twitter-description" name="twitter:description" content="HappyStreamz IPTV streams 30,000+ live channels and 150,000+ movies in 4K UHD, with a 24-hour live test for $2.99 and instant WhatsApp activation." />
-    <meta id="twitter-image" name="twitter:image" content="/images/social-preview.webp" />
+    <meta id="twitter-image" name="twitter:image" content="https://happystreamz.ai.studio/og-image.png" />
 
     <!-- Structured Data (JSON-LD) for Rich Snippets -->
     <!--sm-site-schema-start-->
@@ -94,7 +98,7 @@
       "dateModified": "2026-12-12",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://happystreamz.ai.studio/images/social-preview.webp"
+        "url": "https://happystreamz.ai.studio/og-image.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -114,7 +118,7 @@
         "name": "HappyStreamz"
       },
       "category": "IPTV Subscription",
-      "image": "https://happystreamz.ai.studio/images/social-preview.webp",
+      "image": "https://happystreamz.ai.studio/og-image.png",
       "url": "https://happystreamz.ai.studio/",
       "offers": [
         {
@@ -239,24 +243,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style id="sm-fallback-style">
+      html,body{background:#0f071a;color:#f5f1ff;margin:0;padding:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}
+      .sm-fb,#root>header,#root>main,#root>footer{max-width:980px;margin:0 auto;padding:24px 20px;line-height:1.65;color:#f5f1ff;box-sizing:border-box}
+      .sm-fb h1,#root>header h1{font-size:2rem;line-height:1.22;margin:0 0 16px;color:#fff}
+      .sm-fb h2,#root>main h2{font-size:1.4rem;line-height:1.3;margin:32px 0 12px;color:#fff}
+      .sm-fb h3,#root>main h3{font-size:1.08rem;margin:20px 0 6px;color:#e9d5ff}
+      .sm-fb a,#root a{color:#c9a8ff;text-decoration:underline}
+      .sm-fb table,#root table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.96rem}
+      .sm-fb th,.sm-fb td,#root th,#root td{border:1px solid #4a3568;padding:10px;text-align:left;vertical-align:top}
+      .sm-fb th,#root th{background:#1c1029}
+      .sm-fb ul,.sm-fb ol,#root ul,#root ol{margin:8px 0 18px 22px}
+      .sm-fb li,#root li{margin:4px 0}
+      .sm-fb .sm-cta{display:inline-block;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;margin:8px 0}
+      .sm-fb .sm-note{font-size:.9rem;opacity:.82}
+      .sm-fb nav a,#root nav a{margin-right:14px}
+    </style>
   </head>
   <body class="bg-[#0f071a] text-white font-sans antialiased">
     <div id="root">
-      <style id="sm-fallback-style">
-        .sm-fb{max-width:980px;margin:0 auto;padding:24px 20px 56px;line-height:1.65;color:#f5f1ff}
-        .sm-fb h1{font-size:2rem;line-height:1.22;margin:0 0 16px}
-        .sm-fb h2{font-size:1.4rem;line-height:1.3;margin:36px 0 12px}
-        .sm-fb h3{font-size:1.05rem;margin:22px 0 6px}
-        .sm-fb a{color:#c9a8ff;text-decoration:underline}
-        .sm-fb table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.96rem}
-        .sm-fb th,.sm-fb td{border:1px solid #4a3568;padding:10px;text-align:left;vertical-align:top}
-        .sm-fb th{background:#1c1029}
-        .sm-fb ul,.sm-fb ol{margin:8px 0 18px 22px}
-        .sm-fb li{margin:4px 0}
-        .sm-fb .sm-cta{display:inline-block;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;margin:8px 0}
-        .sm-fb .sm-note{font-size:.9rem;opacity:.82}
-        .sm-fb nav a{margin-right:14px}
-      </style>
       <article class="sm-fb" id="sm-fb">
         <header>
           <p><strong>HappyStreamz</strong> &mdash; premium IPTV, straight to your screen</p>

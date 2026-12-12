@@ -1,0 +1,15 @@
+# HappyStreamz IPTV — Complete Technical & Pricing Reference (2026)
+
+## Plans & Pricing (USD)
+- 24-Hour Live Test: $2.99 (full live channels, VOD, and EPG access for 24 hours).
+- 1 Year Standard: $69.00 (12 months, 1 connection, Xtream Codes login, full EPG).
+- 1 Year Premium: $79.00 (everything in Standard + Hot Player MAC activation + technician TiviMate & Firestick 4K Downloader setup).
+
+## Key Supported Apps & Devices
+- Hot Player (MAC address playlist association & 30-day/1-year activation)
+- TiviMate, IPTV Smarters Pro, GSE Smart IPTV, OTT Navigator, Formuler, Nvidia Shield, Firestick 4K, Samsung/LG Smart TV, Apple TV.
+
+## Support & Links
+- Website: https://happystreamz.ai.studio/
+- Sitemap: https://happystreamz.ai.studio/sitemap.xml
+- WhatsApp Support: +33 6 44 65 05 33 (https://happystreamz.ai.studio/go/test)

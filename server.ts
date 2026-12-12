@@ -11,41 +11,59 @@ dotenv.config();
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // 1. Enable Gzip/Brotli Compression for all HTTP responses
   app.use(compression());
 
-  // 2. Strict Security Headers: HSTS Enforcer (Max-Age 1 Year + includeSubDomains + preload)
+  // 2. Strict Security & SEO Headers: HSTS + X-Robots-Tag
   app.use((req, res, next) => {
     res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+    res.setHeader("X-Robots-Tag", "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");
     next();
   });
 
-  // 3. 301 Canonical Redirect Middleware: HTTP -> HTTPS & www -> non-www & true duplicate paths
+  // 3. 301 Canonical Redirect Middleware: HTTP -> HTTPS & www -> non-www & legacy doorway/duplicate paths
   app.use((req, res, next) => {
     const host = (req.headers.host || "").toLowerCase();
     const proto = (req.headers["x-forwarded-proto"] as string || req.protocol).toLowerCase();
+    const isLocal = host.startsWith("127.0.0.1") || host.startsWith("localhost");
 
     const isWww = host.startsWith("www.");
     const isHttp = proto === "http";
 
-    if (isWww || isHttp) {
+    if (!isLocal && (isWww || isHttp)) {
       const cleanHost = host.replace(/^www\./, "");
       const canonicalTarget = `https://${cleanHost}${req.originalUrl}`;
       return res.redirect(301, canonicalTarget);
     }
 
-    // 301 Redirect for true duplicate trial paths to primary canonical URL
+    // 301 Redirect for legacy doorway city files & duplicate trial path
     const cleanPath = req.path.toLowerCase().replace(/\/$/, "");
-    if (cleanPath === "/iptv-free-trial") {
+    if (cleanPath === "/iptv-free-trial" || /^\/free-iptv-trial-[a-z0-9-]+\.html$/.test(cleanPath)) {
       return res.redirect(301, "https://happystreamz.ai.studio/free-iptv-trial");
     }
     next();
   });
 
-  // 4. Body parser
+  // 4. Body parser & Zero-Bloat CRO/GEO Routes
   app.use(express.json());
+
+  app.get("/go/test", (_req, res) => {
+    return res.redirect(302, "https://wa.me/33644650533?text=Hi%20HappyStreamz%2C%20I%20want%20to%20start%20the%2024-hour%20live%20test");
+  });
+
+  app.all("/wa-ping", (_req, res) => {
+    return res.status(204).end();
+  });
+
+  app.get(/^\/llms\.txt$/i, (_req, res) => {
+    const p = path.join(process.cwd(), "public", "llms.txt");
+    if (fs.existsSync(p)) {
+      return res.status(200).set({ "Content-Type": "text/plain; charset=utf-8" }).send(fs.readFileSync(p, "utf-8"));
+    }
+    return res.status(404).end();
+  });
 
   // 5. Explicit static file serving from public directory (sitemaps, robots.txt, assets)
   app.use(express.static(path.join(process.cwd(), 'public')));
